@@ -1,0 +1,25 @@
+# bridge.yaml - ChirpStack Home Assistant Bridge config
+
+chirpstack:
+  mqtt:
+    host: "localhost"
+    port: 1883
+    username: ""
+    password: ""
+    topic_pattern: "application/{app_id}/device/+/event/up"
+
+homeassistant:
+  mqtt:
+    host: "localhost"
+    port: 1883
+    username: ""
+    password: ""
+    discovery_topic_prefix: "homeassistant"
+    state_topic_prefix: "home-lorawan/device"
+
+templates:
+  file: "./config/device-config.yaml"
+
+logging:
+  level: "info"
+  format: "json"
